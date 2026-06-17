@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Nida 🎉</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      overflow: hidden;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb);
+      animation: bg 8s infinite alternate;
+    }
+
+    @keyframes bg {
+      0% {background-position: left;}
+      100% {background-position: right;}
+    }
+
+    /* LOCK SCREEN */
+    #lock {
+      position: fixed;
+      width: 100%;
+      height: 100vh;
+      background: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* PAGES */
+    .page {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      color: white;
+      animation: fade 1s;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* FLOWERS BACKGROUND */
+    .flower {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      from {transform: translateY(100vh);}
+      to {transform: translateY(-10vh);}
+    }
+
+    h1 {
+      font-size: 40px;
+      text-shadow: 2px 2px 10px black;
+    }
+
+    p {
+      font-size: 18px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a6b1b2.mp3?filename=happy-birthday-to-you-piano-version-11290.mp3">
+</audio>
+
+<!-- 🔐 LOCK -->
+<div id="lock">
+  <h2>Enter Password 🔐</h2>
+  <p>Hint: her name</p>
+  <input id="pass" type="password">
+  <button onclick="check()">Unlock</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>🎉 Happy Birthday Nida 🎉</h1>
+  <p>Welcome to your special birthday surprise</p>
+  <button onclick="next(2)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>💖 Birthday Wish</h1>
+  <p>
+    Nida, today is your special day 🎂<br><br>
+    You are a beautiful soul inside and out 🌸<br>
+    Your smile lights up every room ✨<br>
+    You deserve endless happiness 💕<br>
+    May your life always stay bright 🌈<br>
+    May your dreams come true one by one 🌟<br>
+    You are stronger than you think 💪<br>
+    Never stop believing in yourself 💖<br>
+    You are rare, kind, and special 🌷<br>
+    I hope this year brings you success 📚<br>
+    And endless laughter 😄<br>
+    Stay happy always Nida ❤️
+  </p>
+  <button onclick="next(1)">Back</button>
+  <button onclick="next(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1>🌸 Memories</h1>
+  <p>Every moment talking to you is a beautiful memory I will never forget 💭</p>
+  <button onclick="next(2)">Back</button>
+  <button onclick="next(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h1>💌 Message</h1>
+  <p>You are not just a friend, you are someone very special in my life ❤️</p>
+  <button onclick="next(3)">Back</button>
+  <button onclick="next(5)">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <h1>🎊 Final Wish</h1>
+  <p>Happy Birthday once again Nida 🎉<br>You deserve all happiness in the world 🌍❤️</p>
+  <button onclick="next(4)">Back</button>
+</div>
+
+<script>
+
+/* PASSWORD */
+function check(){
+  let p = document.getElementById("pass").value.toLowerCase();
+  if(p === "nida"){
+    document.getElementById("lock").style.display = "none";
+  } else {
+    alert("Wrong password 😅");
+  }
+}
+
+/* PAGE SWITCH */
+function next(n){
+  for(let i=1;i<=5;i++){
+    document.getElementById("p"+i).classList.remove("active");
+  }
+  document.getElementById("p"+n).classList.add("active");
+}
+
+/* FLOWERS */
+setInterval(() => {
+  let f = document.createElement("div");
+  f.classList.add("flower");
+  f.innerHTML = "🌸";
+  f.style.left = Math.random()*100 + "vw";
+  f.style.fontSize = (10 + Math.random()*20) + "px";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
